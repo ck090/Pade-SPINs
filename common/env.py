@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import platform
 import shutil
 import jax
@@ -21,3 +22,7 @@ def configure_jax(enable_x64: bool = True) -> None:
         has_cuda = platform.system() == "Linux" and shutil.which("nvidia-smi") is not None
         os.environ["JAX_PLATFORMS"] = "cuda,cpu" if has_cuda else "cpu"
     jax.config.update("jax_platforms", os.environ["JAX_PLATFORMS"])
+
+# NumPy 2.0 renamed trapz -> trapezoid and later releases drop trapz entirely; older installs only have trapz.
+# Resolve once here so the training scripts run on both the Mac and the Linux GPU env.
+trapezoid = getattr(np, "trapezoid", None) or np.trapz

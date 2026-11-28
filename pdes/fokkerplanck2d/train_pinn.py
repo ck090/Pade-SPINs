@@ -13,7 +13,7 @@ import jax
 import jax.numpy as jnp
 from jax.example_libraries import optimizers
 
-from common.env import configure_jax
+from common.env import configure_jax, trapezoid
 from common.nn import Params, init_params, mlp_forward
 from common.sampling import sample_log_kappa, sample_residual_and_bc_2d, select_rar_points_2d
 from common.plotting import plot_prediction, plot_pinn_error_evolution, plot_loss_history
@@ -127,7 +127,7 @@ def evaluate_theta_kappa(model: PINN, theta_test: float, kappa_test: float, X_gr
         errors.append(np.linalg.norm(U_pred_t - U_true_t) / norm_true)
         mse_terms.append(np.mean((U_pred_t - U_true_t) ** 2))
         true_sq_terms.append(np.mean(U_true_t ** 2))
-        mass.append(np.trapz(np.trapz(U_pred_t.reshape(shape), y_ax, axis=1), x_ax, axis=0))
+        mass.append(trapezoid(trapezoid(U_pred_t.reshape(shape), y_ax, axis=1), x_ax, axis=0))
         min_p.append(float(U_pred_t.min()))
 
     norm_g = max(float(np.mean(true_sq_terms)), 1e-10)

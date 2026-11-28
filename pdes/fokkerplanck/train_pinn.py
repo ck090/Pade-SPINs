@@ -13,7 +13,7 @@ import jax
 import jax.numpy as jnp
 from jax.example_libraries import optimizers
 
-from common.env import configure_jax
+from common.env import configure_jax, trapezoid
 from common.nn import Params, init_params, mlp_forward
 from common.sampling import sample_log_kappa, sample_residual_and_bc, select_rar_points
 from common.plotting import plot_prediction, plot_pinn_error_evolution, best_pade_pinn_kappa
@@ -124,7 +124,7 @@ def evaluate_kappa(model: PINN, kappa_test: float, x_plot: np.ndarray, t_plot: n
     mse = float(np.mean((U_pred - U_true) ** 2) / norm_g)
 
     # Same Fokker-Planck diagnostics the Padé+PINN reports: an unconstrained network conserves neither mass nor positivity either
-    mass = np.trapz(U_pred, x_plot, axis=1)
+    mass = trapezoid(U_pred, x_plot, axis=1)
 
     return {
         "U_pred": U_pred, "U_true": U_true, "errors": errors,

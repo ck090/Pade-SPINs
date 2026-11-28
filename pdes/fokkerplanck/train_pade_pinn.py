@@ -14,7 +14,7 @@ import jax
 import jax.numpy as jnp
 from jax.example_libraries import optimizers
 
-from common.env import configure_jax
+from common.env import configure_jax, trapezoid
 from common.nn import Params, init_params, mlp_forward
 from common.sampling import sample_log_kappa, sample_residual_and_bc, select_rar_points
 from common.plotting import plot_prediction, animate_prediction, plot_error_evolution, plot_loss_history
@@ -126,8 +126,8 @@ def evaluate_kappa(model: PadePINN, R: Callable, kappa_test: float, x_plot: np.n
     mse_nn = float(np.mean((U_pred - U_true) ** 2) / norm_g)
     mse_pade = float(np.mean((pade_p - U_true) ** 2) / norm_g)
 
-    mass_nn = np.trapz(U_pred, x_plot, axis=1)
-    mass_pade = np.trapz(pade_p, x_plot, axis=1)
+    mass_nn = trapezoid(U_pred, x_plot, axis=1)
+    mass_pade = trapezoid(pade_p, x_plot, axis=1)
 
     return {
         "U_pred": U_pred, "U_true": U_true,

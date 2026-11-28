@@ -16,7 +16,7 @@ from jax.example_libraries import optimizers
 from common.env import configure_jax
 from common.nn import Params, init_params, mlp_forward
 from common.sampling import sample_log_kappa, sample_residual_and_bc_2d, select_rar_points_2d
-from common.plotting import plot_prediction, plot_pinn_error_evolution
+from common.plotting import plot_prediction, plot_pinn_error_evolution, plot_loss_history
 from common.causal import causal_residual_loss, causal_eps_schedule
 from pdes.fokkerplanck2d.config import FokkerPlanck2DConfig, make_test_params
 from pdes.fokkerplanck2d.physics import X0_INIT, S0_INIT, initial_density_2d, fokker_planck_exact_2d
@@ -173,6 +173,7 @@ if __name__ == "__main__":
     print(f"  theta in [{theta_lb}, {theta_ub}]  kappa in [{kappa_lb}, {kappa_ub}]  log-uniform   plot (theta,kappa)=({plot_theta:.5f},{plot_kappa:.5f}) (Padé+PINN best)")
     print(f"{'='*62}")
 
+    loss_history: list[tuple[int, float, float, float]] = []
     for epoch in range(1, epochs + 1):
         X_res, X_bc, X_ic, P_ic = prepare_data(nx, nbc, nic, duration, min_x, max_x, starting_point)
         theta = float(sample_log_kappa(theta_lb, theta_ub))
@@ -195,10 +196,15 @@ if __name__ == "__main__":
 
         if epoch % 500 == 0:
             loss_res, loss_bc, loss_ic = losses
+            loss_history.append((epoch, float(loss_res), float(loss_bc), float(loss_ic)))
             print(f"  {epoch:5d}/{epochs}  [{float(loss_res):.3e}, {float(loss_bc):.3e}, {float(loss_ic):.3e}]  theta={theta:.4f}  kappa={kappa:.4f}  causal_eps={float(current_causal_eps):.3f}  {end-start:.2f}s")
 
     os.makedirs("models", exist_ok=True)
     model.save_model("models/pinn_fokkerplanck2d.pkl")
+
+    # Plotting draws no random numbers, so the np.random stream (and hence evaluation/plots below) is unchanged
+    loss_epochs, loss_res_hist, loss_bc_hist, loss_ic_hist = (list(c) for c in zip(*loss_history))
+    plot_loss_history(loss_epochs, loss_res_hist, loss_bc_hist, name="fokkerplanck2dPINN", folder="pinn", loss_ic_hist=loss_ic_hist)
 
     print("\n" + "=" * 65)
     print(f"Evaluation — {len(test_thetas)} held-out (θ, κ) pairs")

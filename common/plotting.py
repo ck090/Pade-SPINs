@@ -270,12 +270,15 @@ def plot_pinn_error_evolution(t_eval, errs, params, name, folder):
 
 
 """Plot training loss (residual + BC) evolution over epochs"""
-def plot_loss_history(epochs_logged, loss_res_hist, loss_bc_hist, name, folder):
+def plot_loss_history(epochs_logged, loss_res_hist, loss_bc_hist, name, folder, loss_ic_hist=None):
     plt.rcParams.update({'font.size': 10, 'font.family': 'sans-serif'})
 
     fig, ax = plt.subplots(figsize=(5, 4))
     ax.semilogy(epochs_logged, loss_res_hist, label='Residual loss', lw=2, color='steelblue')
     ax.semilogy(epochs_logged, loss_bc_hist,  label='BC loss', lw=2, linestyle='--', color='tab:red')
+    # Plain PINNs enforce the IC through a loss term (Padé+PINN builds it into the ansatz), so they pass a third curve
+    if loss_ic_hist is not None:
+        ax.semilogy(epochs_logged, loss_ic_hist, label='IC loss', lw=2, linestyle=':', color='tab:green')
     ax.set_title('Training loss over epochs')
     ax.set_xlabel('Epoch')
     ax.set_ylabel('Loss')

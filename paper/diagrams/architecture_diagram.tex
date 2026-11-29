@@ -1,0 +1,99 @@
+% ── Padé-SPIN architecture 
+\begin{tikzpicture}[>=stealth, scale=0.85, transform shape,
+    arr/.style ={->, thick, black!80},
+    wire/.style={    thick, black!80},
+    tag/.style ={font=\footnotesize\itshape, text=black!60},
+    grad/.style={->, thick, dashed, DSred!80!black}]
+
+  \node[draw=black!50, thick, fill=white, rounded corners=4pt, align=center,
+        inner sep=4pt] (prob) at (5.0, 5.3) {
+      \textbf{Parametric PDE}\\[2pt]
+      $\dfrac{\partial u}{\partial t} = \mathcal{D}\Big(t, x, \lambda, u, \dfrac{\partial u}{\partial x}, \ldots\Big);~ u(x,0) = f_0(x)$
+  };
+
+  % 1. INPUTS + BUS
+  \node[anchor=east] (x)   at (0.35, 2.9) {\footnotesize\textcolor{black!60}{space}\ \large$x$};
+  \node[anchor=east] (t)   at (0.35, 2.1) {\footnotesize\textcolor{black!60}{time}\ \large$t$};
+  \node[anchor=east] (lam) at (0.35, 1.3) {\footnotesize\textcolor{black!60}{parameters}\ \large$\lambda$};
+  \foreach \n/\y in {x/2.9, t/2.1, lam/1.3} {
+    \draw[wire] (\n.east) -- (1.8,\y);
+    \filldraw[black!80] (1.8,\y) circle (1.8pt);
+  }
+  \draw[wire] (1.8, 0.8) -- (1.8, 3.4);
+  \filldraw[black!80] (1.8, 3.4) circle (2.0pt);
+  \filldraw[black!80] (1.8, 0.8) circle (2.0pt);
+
+  % 2. PADÉ APPROXIMATION (top path, symbolic)
+  \node[draw=DSblue, thick, fill=DSlightblue!30,
+        minimum height=1.2cm, minimum width=3.4cm, align=center,
+        rounded corners=4pt] (pade) at (5.0, 3.4) {
+      \textbf{Pad\fe{} Approximation}\\[2pt]
+      $P_{[L,M]}(x, t; \lambda)$
+  };
+  \draw[arr] (1.8, 3.4) -- (pade.west);
+  \draw[arr] (prob.south) -- node[tag, right=2pt, align=left]
+      {Symbolic Taylor series in $t$} (pade.north);
+
+  % 3. NEURAL CORRECTION (bottom path, trainable)
+  \draw[draw=black!35, dashed, rounded corners=5pt, fill=black!3]
+      (3.3, -0) rectangle (6.7, 1.8);
+  \node[anchor=north, inner sep=1pt] at (5.0, 1.67) {\textbf{Neural Correction}};
+  \node[draw=black!60, thick, fill=white,
+        minimum width=2.8cm, minimum height=0.8cm,
+        align=center, rounded corners=3pt] (fcn) at (5.0, 0.8)
+      {$\phi_\theta(x,t;\lambda)$\\ {\footnotesize weights $\theta$}};
+  \draw[arr] (1.8, 0.8) -- (fcn.west);
+
+  % 4. GATE x t (initial condition by construction)
+  \node[draw=DSgreen!70!black, thick, fill=DSlightgreen!60,
+        minimum width=1.25cm, minimum height=0.60cm,
+        align=center, rounded corners=3pt] (mult) at (8.0, 0.8)
+      {${\times}~ t$};
+  \draw[arr] (fcn.east) -- (mult.west);
+  \node[tag, anchor=north] at (mult.south) {vanishes at $t = 0$};
+
+  % 5. COMBINATION
+  \node[circle, draw=black!70, thick, inner sep=2pt, font=\large]
+      (add) at (9.3, 2.2) {$\oplus$};
+  \draw[arr] (pade.east) -| (add.north);
+  \draw[arr] (mult.east) -| (add.south);
+
+  % 6. SURROGATE SOLUTION
+  \node[draw=black!40, fill=DSlightorange!60,
+        minimum width=2.6cm, minimum height=1.2cm,
+        align=center, rounded corners=3pt] (phi) at (11.75, 2.2) {
+      \textbf{Surrogate solution}\\[2pt]
+      $\varphi = P_{[L,M]} + t~ \phi_\theta$
+  };
+  \draw[arr] (add.east) -- (phi.west);
+  \node[tag, anchor=north, align=center] at (phi.south)
+      {$\varphi(x,0; \lambda) = f_0(x)$\\ initial condition match};
+
+  % 7. AUTOMATIC DIFFERENTIATION -> d(phi)/dt and D(phi)
+  \coordinate (fork) at (14.0, 2.2);
+  \draw[wire] (phi.east) -- (fork);
+  \filldraw[black!80] (fork) circle (1pt);
+  \node[minimum width=1cm, align=center, font=\large] (dpt) at (15.3, 3.4)
+      {$\frac{\partial \varphi}{\partial t}$};
+  \node[minimum width=1.4cm, align=center] (D) at (15.3, 1.0)
+      {$\mathcal{D}(\varphi;\lambda)$};
+  \draw[arr] (fork) |- (dpt.west);
+  \draw[arr] (fork) |- (D.west);
+  \node[tag] at (15.3, 2.2) {autodiff};
+
+  % 8. PHYSICS-INFORMED LOSSES
+  \node[draw=black!40, thick, fill=DSred!28,
+        minimum height=1.3cm, minimum width=3.4cm,
+        align=left, rounded corners=4pt, font=\small] (L) at (17.8, 2.2) {
+      Residual Loss ($L_r$)\\[3pt]
+      Boundary Loss ($L_b$)
+  };
+  \draw[arr] (dpt.east) -| (L.north);
+  \draw[arr] (D.east)   -| (L.south);
+
+  % 9. TRAINING: only theta is updated
+  \draw[grad] ([xshift=1.0cm]L.south) -- ++(0,-2) -| (fcn.south)
+      node[pos=0.25, fill=white, inner sep=2pt, font=\footnotesize, text=DSred!80!black]
+          {$\theta$ is updated to minimise $L_r + L_b$; Pad\fe{} part stays fixed};
+
+\end{tikzpicture}%

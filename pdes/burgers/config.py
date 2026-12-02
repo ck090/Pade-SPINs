@@ -51,4 +51,4 @@ class BurgersConfig:
 # np.random state so they never overlap with the per-epoch training draws
 def make_test_kappas(cfg: BurgersConfig) -> np.ndarray:
     rng_test = np.random.default_rng(cfg.seed ^ 0xBEEF)
-    return rng_test.uniform(cfg.param_lb, cfg.param_ub, size=cfg.n_test_kappas)
+    return np.exp(rng_test.uniform(np.log(cfg.param_lb), np.log(cfg.param_ub), size=cfg.n_test_kappas))

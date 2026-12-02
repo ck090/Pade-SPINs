@@ -1,15 +1,97 @@
-# PadePINNs — Results
+# Padé-SPIN: Symbolic Physics-Informed Networks for Parametric PDEs
 
-MSE for each PDE, averaged over that PDE's held-out parameter values. Best (lowest) MSE per row is **bolded**.
+Code, trained models and training logs for the paper
+**"Padé-SPIN: A Neurosymbolic Approach for Solving Parametric PDEs using Padé Approximations and Physics-Informed Learning"**
+(C.K. Nagesh, S. Jafarpour, S. Sankaranarayanan).
 
-| PDE | Dimensions | Sys | Padé order | # PDE Params | Padé | Padé+PINN | PINN | IC |
-| --- | :-: | :-: | :-: | :-: | ------------------: | ------------------: | ------------------: | --- |
-| Heat | 1D | Linear | [3/3] | 1 | 2.420e-04 | **1.271e-05** | 2.170e-03 | u(x,0) = cos(2πx) |
-| Fokker-Planck | 1D | Linear | [3/2] | 2 | 3.297e-04 | **1.081e-06** | 4.306e-05 | p(x,0) = 𝒩(2.0, 1.5²) |
-| Schrödinger | 1D | Nonlinear | [2/2] | 1 | 2.399e-02 | **1.001e-02** | 1.944e-02 | u(x,0) = 0.8 cos(4πx/15), v(x,0) = 0 |
-| Burgers | 1D | Nonlinear | [3/3] | 1 | 4.982e-01 | **3.605e-02** | 7.729e-02 | u(x,0) = -sin(πx) |
-| Allen-Cahn | 1D | Nonlinear | [3/3] | 2 | 2.239e-01 | **1.469e-04** | 9.480e-01 | u(x,0) = cos(πx) |
-| Heat2D | 2D | Linear | [3/2] | 1 | 9.048e-05 | **5.101e-05** | 3.304e-04 | u(x,y,0) = sin(πx) sin(πy) |
-| Poisson2D | 2D | Linear | [3/3] | 1 | 1.476e-03 | **8.422e-05** | 5.618e-03 | u(x,y,0) = 0, f(x,y) = sin(πx) sin(πy) |
-| Allen-Cahn2D | 2D | Nonlinear | [3/3] | 2 | 5.535e-01 | **5.638e-03** | 9.747e-01 | u(x,y,0) = sin(x) sin(πy) |
-| Fokker-Planck2D | 2D | Linear | [3/2] | 2 | 3.343e-03 | **8.738e-04** | 9.066e-04 | p(x,y,0) = 𝒩(2.0, 1.5²) ⊗ 𝒩(2.0, 1.5²) |
+Padé-SPIN learns a single surrogate model $u(x, t; \lambda)$ that is accurate over a whole range of PDE parameters $\lambda$, trained without any solution data:
+
+- **Symbolic part:** the Taylor coefficients of the solution in time are computed symbolically from the PDE and its initial condition, and turned into an $[L, M]$ Padé approximation that is explicit in space, time and the parameters.
+- **Learned part:** a neural network, gated by $t$, learns the remainder. The composite ansatz $\varphi = P_{[L,M]} + t\,\phi_\theta$ satisfies the initial condition exactly, so the network is trained only on the PDE residual and boundary losses.
+- **Certified:** interval analysis checks that the Padé denominator has no zeros over the spatial domain, time horizon and parameter range.
+
+---
+
+## Results
+
+Mean relative MSE over each PDE's held-out parameter values (lower is better; best per row in **bold**).
+*Padé* is the Padé approximation alone, *Padé-SPIN* is our method, *PINN* is the vanilla physics-informed network.
+
+| PDE | Dim | Type | Padé order | Varying parameter(s) | Padé | **Padé-SPIN** | PINN | Initial condition |
+| --- | :-: | :-: | :-: | --- | --: | --: | --: | --- |
+| Heat | 1D | Linear | [3/3] | κ ∈ [0.01, 0.09] | 2.420e-04 | **1.271e-05** | 2.170e-03 | u(x,0) = cos(2πx) |
+| Fokker–Planck | 1D | Linear | [3/2] | κ ∈ [0.8, 1.05] | 3.297e-04 | **1.081e-06** | 4.306e-05 | p(x,0) = 𝒩(2.0, 1.5²) |
+| Schrödinger | 1D | Nonlinear | [2/2] | κ ∈ [0.1, 1] | 2.399e-02 | **1.001e-02** | 1.944e-02 | u(x,0) = 0.8 cos(4πx/15), v(x,0) = 0 |
+| Burgers | 1D | Nonlinear | [3/3] | ν ∈ [0.01/π, 0.1/π] | 4.982e-01 | **3.605e-02** | 7.729e-02 | u(x,0) = −sin(πx) |
+| Allen–Cahn | 1D | Nonlinear | [3/3] | κ ∈ [0.01, 0.1] | 2.239e-01 | **1.469e-04** | 9.480e-01 | u(x,0) = cos(πx) |
+| Heat | 2D | Linear | [3/2] | κ ∈ [0.01, 0.1] | 9.048e-05 | **5.101e-05** | 3.304e-04 | u(x,y,0) = sin(πx) sin(πy) |
+| Poisson | 2D | Linear | [3/3] | κ ∈ [0.01, 0.5] | 1.476e-03 | **8.422e-05** | 5.618e-03 | u(x,y,0) = 0, f(x,y) = sin(πx) sin(πy) |
+| Allen–Cahn | 2D | Nonlinear | [3/3] | κ ∈ [0.01, 0.1] | 5.535e-01 | **5.638e-03** | 9.747e-01 | u(x,y,0) = sin(x) sin(πy) |
+| Fokker–Planck | 2D | Linear | [3/2] | θ ∈ [0.5, 0.65], κ ∈ [0.8, 1.05] | 3.343e-03 | **8.738e-04** | 9.066e-04 | p(x,y,0) = 𝒩(2.0, 1.5²) ⊗ 𝒩(2.0, 1.5²) |
+
+All models are trained on $t \in [0, 2]$.
+
+---
+
+## Repository layout
+
+```
+common/            shared code: Padé-in-time construction, network, sampling, causal loss, plotting
+pdes/<pde>/        one package per PDE (heat, fokkerplanck, schrodinger, burgers, allencahn,
+                   heat2d, poisson2d, allencahn2d, fokkerplanck2d)
+    config.py          hyperparameters, seed, parameter range, held-out test parameters
+    physics.py         symbolic PDE, initial condition, reference solution
+    train_pade_pinn.py Padé-SPIN training and evaluation
+    train_pinn.py      vanilla PINN baseline
+    logs/              training logs (pade_pinn.out, pinn.out)
+models/            trained models (*.pkl) and per-parameter errors (*_error_metrics.json)
+figs/              figures written by the training scripts and notebooks
+notebooks/         evaluation and analysis notebooks (error across parameters, extrapolation,
+                   pole analysis, heat-equation animation and bounds)
+paper/figures/     scripts that regenerate the figures in the paper
+paper/diagrams/    TikZ source of the architecture diagram
+```
+
+---
+
+## Getting started
+
+**Requirements:** Python 3.9+ with `jax`, `numpy`, `scipy`, `sympy` and `matplotlib`.
+
+The code runs in double precision (`common/env.py` enables JAX x64 and selects CUDA when an NVIDIA GPU is available, otherwise CPU). Double precision is needed: the Padé residual involves second derivatives of rational functions with large coefficients.
+
+### Train a model
+
+Run the training scripts from the repository root:
+
+```bash
+python pdes/heat/train_pade_pinn.py   # Padé-SPIN
+python pdes/heat/train_pinn.py        # vanilla PINN baseline
+```
+
+Replace `heat` with any of the nine PDE packages. Each run saves the model to `models/`, the errors at every held-out parameter value to `models/*_error_metrics.json`, and figures to `figs/`.
+
+### Evaluate and plot
+
+- **Notebooks** in `notebooks/` load the trained models from `models/`; they switch to the repository root automatically, so you can open them from anywhere.
+- **Paper figures** are regenerated by the scripts in `paper/figures/`. Output goes to `paper/figures/output/`, or to the folder in the `PADE_SPIN_FIG_DIR` environment variable:
+
+  ```bash
+  python paper/figures/make_generalization_extrapolation_figs.py compute   # evaluate models (cached)
+  python paper/figures/make_generalization_extrapolation_figs.py plot      # draw the figures
+  python paper/figures/make_loss_history_fig.py                            # training-loss histories
+  ```
+
+---
+
+## Reproducibility
+
+- **Seeds:** every PDE uses `seed = 9020`, set in its `config.py`.
+- **Held-out test parameters:** fixed before training by `make_test_*` in each `config.py`, drawn from a random stream independent of the training draws. The values used, with their errors, are the keys of `models/*_error_metrics.json`.
+- **Training logs:** `pdes/<pde>/logs/pade_pinn.out` and `pinn.out` (losses every 500 iterations).
+- **Benchmark use:** each `physics.py` states the PDE in symbolic form together with its parameters and initial condition, so the nine problems can serve as a test suite for other parametric PDE solvers.
+
+---
+
+## Cite our work
+

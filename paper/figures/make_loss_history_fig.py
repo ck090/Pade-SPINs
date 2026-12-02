@@ -1,6 +1,6 @@
 """Appendix figure: training-loss histories of Padé-SPIN vs. vanilla PINN (nine PDEs).
 
-Parses the training logs in primary/Pade-PINNs/pdes/<pde>/logs/{pade_pinn,pinn}.out (read-only),
+Parses the training logs in pdes/<pde>/logs/{pade_pinn,pinn}.out (read-only),
 writes the parsed numbers to paper/figures/cache/loss_history_data.json and draws a 3x3 grid to
 loss_history_comparison.{pdf,png} in paper/figures/output/ (or in $PADE_SPIN_FIG_DIR if set).
 

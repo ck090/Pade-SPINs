@@ -3,8 +3,8 @@
 Main text : 4 PDEs (1D Fokker-Planck, Schrodinger, 2D Poisson, 2D Allen-Cahn)
 Appendix  : the remaining 5 PDEs (1D Heat, Burgers, 1D Allen-Cahn, 2D Heat, 2D Fokker-Planck)
 
-Evaluation code mirrors get_error_across_param.ipynb and extrapolation_horizon.ipynb in
-primary/Pade-PINNs (same models, same grids, same choice of plotted parameter):
+Evaluation code mirrors notebooks/get_error_across_param.ipynb and notebooks/extrapolation_horizon.ipynb
+(same models, same grids, same choice of plotted parameter):
   * generalization bottom row : held-out parameter with the largest PINN / Padé-SPIN Rel-MSE ratio, t in [0, T]
   * extrapolation             : held-out parameter where Padé-SPIN has its lowest Rel-MSE, t in [0, 2T]
 

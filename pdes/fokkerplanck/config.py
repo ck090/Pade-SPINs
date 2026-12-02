@@ -30,7 +30,7 @@ class FokkerPlanckConfig:
     # kappa (diffusion amplitude), log-uniform
     param_lb: float = 0.8
     param_ub: float = 1.05
-    n_test_kappas: int = 40
+    n_test_kappas: int = 30
 
     # RAR: every rar_every epochs, refresh rar_n_anchor anchor points from a rar_pool candidate pool
     rar_every: int = 10_000

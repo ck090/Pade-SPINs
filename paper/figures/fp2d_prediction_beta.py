@@ -2,7 +2,7 @@
 pdes/fokkerplanck2d/train_pade_pinn.py, but with the drift parameter labelled beta. Output goes to
 paper/figures/figs/padepinn, next to this script (models and code are only read)."""
 import os, sys, json
-REPO = '/Users/chandrakanthn/Desktop/Research_Work/primary/Pade-PINNs'
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repository root
 sys.path.insert(0, REPO)
 import numpy as np
 import jax.numpy as jnp

@@ -9,8 +9,10 @@ primary/Pade-PINNs (same models, same grids, same choice of plotted parameter):
   * extrapolation             : held-out parameter where Padé-SPIN has its lowest Rel-MSE, t in [0, 2T]
 
 Usage (from anywhere, in the jax env):
-    python make_generalization_extrapolation_figs.py compute   # evaluates models, caches to fig_data.pkl
+    python make_generalization_extrapolation_figs.py compute   # evaluates models, caches to cache/fig_data.pkl
     python make_generalization_extrapolation_figs.py plot      # draws the four PDFs from the cache
+
+Figures are written to paper/figures/output/ (or to $PADE_SPIN_FIG_DIR if set).
 """
 import json
 import os
@@ -19,9 +21,12 @@ import sys
 
 import numpy as np
 
-REPO = '/Users/chandrakanthn/Desktop/Research_Work/primary/Pade-PINNs'
-OUT = '/Users/chandrakanthn/Desktop/Research_Work/paper3/PF-PINNS-for-PDEs---JCP-version/figs'
-CACHE = '/Users/chandrakanthn/Desktop/Research_Work/paper3/tmp/fig_data.pkl'  # evaluation cache (kept outside the repo)
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))                     # repository root
+OUT = os.environ.get('PADE_SPIN_FIG_DIR', os.path.join(HERE, 'output'))     # figure output folder
+CACHE = os.path.join(HERE, 'cache', 'fig_data.pkl')                         # evaluation cache (git-ignored)
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)
 
 MAIN = ['fokkerplanck', 'schrodinger', 'poisson2d', 'allencahn2d']
 APPX = ['heat', 'burgers', 'allencahn', 'heat2d', 'fokkerplanck2d']

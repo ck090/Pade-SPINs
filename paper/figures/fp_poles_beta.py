@@ -1,9 +1,9 @@
 """Regenerates figs/poles/fokkerplanck_pade_poles.pdf and fokkerplanck_pade_pole_slice.pdf from the
 poles notebook, unchanged except that the drift parameter is labelled beta instead of theta.
-Run from the tmp folder; imports the experiment package read-only."""
+Output goes to paper/figures/figs_beta, next to this script; imports the experiment package read-only."""
 import io, sys, contextlib
-sys.path.insert(0, '/Users/chandrakanthn/Desktop/Research_Work/primary/Pade-PINNs')
 import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))  # repository root
 OUT_BETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figs_beta')
 os.makedirs(OUT_BETA, exist_ok=True)
 import numpy as np, sympy as sp, matplotlib

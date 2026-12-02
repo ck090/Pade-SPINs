@@ -1,8 +1,8 @@
 """Appendix figure: training-loss histories of Padé-SPIN vs. vanilla PINN (nine PDEs).
 
 Parses the training logs in primary/Pade-PINNs/pdes/<pde>/logs/{pade_pinn,pinn}.out (read-only),
-writes the parsed numbers to paper3/tmp/figs/loss_history_data.json and draws a 3x3 grid to
-the paper's figs/loss_history_comparison.{pdf,png}.
+writes the parsed numbers to paper/figures/cache/loss_history_data.json and draws a 3x3 grid to
+loss_history_comparison.{pdf,png} in paper/figures/output/ (or in $PADE_SPIN_FIG_DIR if set).
 
 Log line format (printed every 500 iterations):
     Padé-SPIN :   2500/50000  [res, bc]      <param>=...  causal_eps=...  0.10s
@@ -22,10 +22,11 @@ import sys
 
 import numpy as np
 
-REPO = '/Users/chandrakanthn/Desktop/Research_Work/primary/Pade-PINNs'
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = '/Users/chandrakanthn/Desktop/Research_Work/paper3/PF-PINNS-for-PDEs---JCP-version/figs'  # paper figure folder
-DATA_JSON = '/Users/chandrakanthn/Desktop/Research_Work/paper3/tmp/figs/loss_history_data.json'  # parsed-log cache (kept outside the repo)
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))                         # repository root
+OUT_DIR = os.environ.get('PADE_SPIN_FIG_DIR', os.path.join(HERE, 'output'))     # figure output folder
+DATA_JSON = os.path.join(HERE, 'cache', 'loss_history_data.json')               # parsed-log cache (git-ignored)
+os.makedirs(OUT_DIR, exist_ok=True)
 
 PDES = ['heat', 'fokkerplanck', 'schrodinger', 'burgers', 'allencahn',
         'heat2d', 'poisson2d', 'allencahn2d', 'fokkerplanck2d']

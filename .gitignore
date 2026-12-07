@@ -6,3 +6,4 @@ attic/*
 # figure-script caches and default output (paper/figures)
 paper/figures/cache/
 paper/figures/output/
+*/.pkl/*

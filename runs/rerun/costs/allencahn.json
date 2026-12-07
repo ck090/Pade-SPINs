@@ -1,0 +1,22 @@
+{
+  "pde": "allencahn",
+  "query": {
+    "pde": "allencahn",
+    "n_params_timed": 5,
+    "eval_points": 65536,
+    "build_s": 0.6420946180005558,
+    "infer_spin_s": 0.035040386600303466,
+    "infer_pinn_s": 0.021882864602957852,
+    "mol_s": 0.2669305430026725,
+    "mol_rel_mse_vs_exact": null,
+    "hardware": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "processor": "aarch64",
+      "jax": "0.11.0",
+      "devices": [
+        "cuda:0"
+      ],
+      "gpu": "NVIDIA GB10"
+    }
+  }
+}

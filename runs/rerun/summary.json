@@ -1,0 +1,1037 @@
+{
+  "heat": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.00024195594528663504,
+        "mse_max": 0.0024724960714819673,
+        "l2_mean": 0.00736947728766192,
+        "l2_max": 0.0497242000587437
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 1.2707273822552078e-05,
+        "mse_max": 9.412717043522994e-05,
+        "l2_mean": 0.002260624589519173,
+        "l2_max": 0.009701915812623295
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.0021697518201347185,
+        "mse_max": 0.002484989424644055,
+        "l2_mean": 0.04646031223430573,
+        "l2_max": 0.04984966825009024
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.00024195594528663504,
+        "mse_max": 0.0024724960714819673,
+        "l2_mean": 0.00736947728766192,
+        "l2_max": 0.0497242000587437
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 6.796638363728617e-06,
+        "mse_max": 5.009835254603401e-05,
+        "l2_mean": 0.001836171473368804,
+        "l2_max": 0.0070780189704488655
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.0009645009963511668,
+        "mse_max": 0.0015624901835686882,
+        "l2_mean": 0.03083021767982885,
+        "l2_max": 0.03952834658278396
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 3.5941035943782635,
+        "mse_max": 10.548299700247929,
+        "l2_mean": 1.7348567666724892,
+        "l2_max": 3.2478146037370927
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.11920859834298046,
+        "mse_max": 0.43360991161461016,
+        "l2_mean": 0.301770589803086,
+        "l2_max": 0.6584906313795286
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "heat",
+        "method": "pade_pinn",
+        "iterations": 50000,
+        "train_loop_s": 1292.5394758710004,
+        "setup_s": 0.8538007970000763,
+        "total_s": 1319.6876550869997,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "heat",
+        "method": "pinn",
+        "iterations": 50000,
+        "train_loop_s": 1612.4369734130005,
+        "setup_s": 0.7864118620000227,
+        "total_s": 1632.7042967300004,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "heat",
+        "method": "hc_pinn",
+        "iterations": 50000,
+        "train_loop_s": 1297.8451431160001,
+        "setup_s": 0.6818269679997684,
+        "total_s": 1324.7936843300004,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "fokkerplanck": {
+    "paper": {
+      "pade": {
+        "n": 40,
+        "mse_mean": 0.0003297305931229047,
+        "mse_max": 0.0006364915400035949,
+        "l2_mean": 0.017722264715527507,
+        "l2_max": 0.025228783958082382
+      },
+      "spin": {
+        "n": 40,
+        "mse_mean": 1.0813269825427656e-06,
+        "mse_max": 2.8002271401206167e-06,
+        "l2_mean": 0.0010148905444447413,
+        "l2_max": 0.0016733879227843783
+      },
+      "pinn": {
+        "n": 40,
+        "mse_mean": 4.3064851957874114e-05,
+        "mse_max": 4.916030846558753e-05,
+        "l2_mean": 0.006560786439105848,
+        "l2_max": 0.007011441254520181
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.0003291148338615235,
+        "mse_max": 0.0006088947442561299,
+        "l2_mean": 0.01773922251221901,
+        "l2_max": 0.02467579267736155
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 1.4040476491232306e-05,
+        "mse_max": 4.07169589323101e-05,
+        "l2_mean": 0.003562910030427311,
+        "l2_max": 0.006380984166436248
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 4.476627538542772e-06,
+        "mse_max": 1.8925237347979926e-05,
+        "l2_mean": 0.001976389547462028,
+        "l2_max": 0.004350314626320713
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.20799739999889788,
+        "mse_max": 0.2277762506236586,
+        "l2_mean": 0.45589459486905415,
+        "l2_max": 0.47725910219047535
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 3.953560876287358e-05,
+        "mse_max": 6.922544529196898e-05,
+        "l2_mean": 0.006231399016226936,
+        "l2_max": 0.008320183008321932
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "fokkerplanck",
+        "method": "pade_pinn",
+        "iterations": 20000,
+        "train_loop_s": 635.5022822559995,
+        "setup_s": 31.852829423000003,
+        "total_s": 716.9334389549995,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "fokkerplanck",
+        "method": "pinn",
+        "iterations": 20000,
+        "train_loop_s": 626.2201552450006,
+        "setup_s": 0.7454118559999188,
+        "total_s": 634.5702445000006,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "fokkerplanck",
+        "method": "hc_pinn",
+        "iterations": 20000,
+        "train_loop_s": 511.46320983900114,
+        "setup_s": 0.584695315999852,
+        "total_s": 534.3982914299995,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "schrodinger": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.023992495911185026,
+        "mse_max": 0.05717070431439906,
+        "l2_mean": 0.14103664022432078,
+        "l2_max": 0.2391039613105543
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.010011479381206008,
+        "mse_max": 0.014841220865586813,
+        "l2_mean": 0.09922692358055696,
+        "l2_max": 0.1218245495193264
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.019444205207071408,
+        "mse_max": 0.03514187106622426,
+        "l2_mean": 0.13636149979738704,
+        "l2_max": 0.1874616522551326
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.023992495911185026,
+        "mse_max": 0.05717070431439906,
+        "l2_mean": 0.14103664022432078,
+        "l2_max": 0.2391039613105543
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.007669261655616141,
+        "mse_max": 0.013239563618173026,
+        "l2_mean": 0.0864295858380047,
+        "l2_max": 0.11506330265629014
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.0307046436868947,
+        "mse_max": 0.05251654423087199,
+        "l2_mean": 0.1711706339478842,
+        "l2_max": 0.2291648843755779
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.024054696342691837,
+        "mse_max": 0.05717172442229588,
+        "l2_mean": 0.1414602782347915,
+        "l2_max": 0.23910609449007333
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.005983825968421475,
+        "mse_max": 0.011157887551495212,
+        "l2_mean": 0.07447405780067103,
+        "l2_max": 0.10563090244571052
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "schrodinger",
+        "method": "pade_pinn",
+        "iterations": 50000,
+        "train_loop_s": 3359.35812069,
+        "setup_s": 0.8246548739989521,
+        "total_s": 3381.604937872,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "schrodinger",
+        "method": "pinn",
+        "iterations": 50000,
+        "train_loop_s": 4049.023749442,
+        "setup_s": 0.8297528960010823,
+        "total_s": 4070.4226556060003,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "schrodinger",
+        "method": "hc_pinn",
+        "iterations": 50000,
+        "train_loop_s": 3380.1168029969995,
+        "setup_s": 0.7895960589994502,
+        "total_s": 3406.874384551,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "burgers": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.49820464684990856,
+        "mse_max": 0.7009374455228565,
+        "l2_mean": 0.700607996951597,
+        "l2_max": 0.837220069947476
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.03604755427727961,
+        "mse_max": 0.11852368570079157,
+        "l2_mean": 0.16175449930540467,
+        "l2_max": 0.34427269090183665
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.07728922220562169,
+        "mse_max": 0.22093431216564904,
+        "l2_mean": 0.23885718550009796,
+        "l2_max": 0.4700365008865259
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.5726091011308687,
+        "mse_max": 0.7117574601496999,
+        "l2_mean": 0.7522931407970531,
+        "l2_max": 0.8436571935032023
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.06243506459207512,
+        "mse_max": 0.12749152874567118,
+        "l2_mean": 0.2273375605918312,
+        "l2_max": 0.35705955910137904
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.07217731615982151,
+        "mse_max": 0.1454229207627151,
+        "l2_mean": 0.23766900328460513,
+        "l2_max": 0.3813435731236533
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.8059418112664642,
+        "mse_max": 0.8828711043064009,
+        "l2_mean": 0.8976343667992528,
+        "l2_max": 0.9396122095345509
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.019690809337434938,
+        "mse_max": 0.04211146381278201,
+        "l2_mean": 0.12973459548964122,
+        "l2_max": 0.20521077898780563
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "burgers",
+        "method": "pade_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1737.1254272580009,
+        "setup_s": 0.8884326270017482,
+        "total_s": 1769.633975435001,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "burgers",
+        "method": "pinn",
+        "iterations": 20000,
+        "train_loop_s": 2315.219307864001,
+        "setup_s": 0.8229815980012063,
+        "total_s": 2336.9920317569995,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "burgers",
+        "method": "hc_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1728.7536214140018,
+        "setup_s": 0.6660946029987826,
+        "total_s": 1760.1745966710005,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "allencahn": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.22385562304737194,
+        "mse_max": 0.4046738870209847,
+        "l2_mean": 0.46749146712071626,
+        "l2_max": 0.6361398329148904
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.00014694344763994155,
+        "mse_max": 0.0002187898194999685,
+        "l2_mean": 0.012036457547162684,
+        "l2_max": 0.01479154554128704
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.9480015730839901,
+        "mse_max": 0.9587721419292412,
+        "l2_mean": 0.9736389039865117,
+        "l2_max": 0.9791691079324558
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.22385562305406098,
+        "mse_max": 0.40467388694411827,
+        "l2_mean": 0.4674914671214285,
+        "l2_max": 0.6361398328544741
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.000510676000911138,
+        "mse_max": 0.0007200732858779816,
+        "l2_mean": 0.02255098113563825,
+        "l2_max": 0.02683418129695746
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.9480015731110657,
+        "mse_max": 0.9587721419528743,
+        "l2_mean": 0.9736389040004616,
+        "l2_max": 0.9791691079445237
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.07763851862049131,
+        "mse_max": 0.12145726857168104,
+        "l2_mean": 0.2719618040374695,
+        "l2_max": 0.3485072001719348
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.00010303391935956321,
+        "mse_max": 0.00015065638816801234,
+        "l2_mean": 0.010030111641195405,
+        "l2_max": 0.01227421639731076
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "allencahn",
+        "method": "pade_pinn",
+        "iterations": 50000,
+        "train_loop_s": 3315.8633787880026,
+        "setup_s": 0.879840001998673,
+        "total_s": 3345.216749973999,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "allencahn",
+        "method": "pinn",
+        "iterations": 50000,
+        "train_loop_s": 4022.7150378450024,
+        "setup_s": 0.7982696719991509,
+        "total_s": 4047.4721491969976,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "allencahn",
+        "method": "hc_pinn",
+        "iterations": 50000,
+        "train_loop_s": 3308.575898666997,
+        "setup_s": 0.7195198769986746,
+        "total_s": 3343.171758020995,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "heat2d": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 9.048068323220314e-05,
+        "mse_max": 0.0007740412148189159,
+        "l2_mean": 0.00847202112186219,
+        "l2_max": 0.027821596194663522
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 5.101367227692385e-05,
+        "mse_max": 7.873985869793713e-05,
+        "l2_mean": 0.007133839676030936,
+        "l2_max": 0.008873548258613187
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.00033040999506069014,
+        "mse_max": 0.0007024307808380301,
+        "l2_mean": 0.017964625873783262,
+        "l2_max": 0.026503410739714805
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 9.047488896147118e-05,
+        "mse_max": 0.000774550379228327,
+        "l2_mean": 0.008470896095144247,
+        "l2_max": 0.02783074521510926
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 5.097032961498734e-05,
+        "mse_max": 7.715257947745141e-05,
+        "l2_mean": 0.007131758474568859,
+        "l2_max": 0.008783654107343447
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.00020815796807684286,
+        "mse_max": 0.00041354347460042867,
+        "l2_mean": 0.014161608050517926,
+        "l2_max": 0.020335768355300193
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 1.0806703265027056,
+        "mse_max": 4.595269305748693,
+        "l2_mean": 0.8732325862414269,
+        "l2_max": 2.143657926477238
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.0020094976590882305,
+        "mse_max": 0.0058981838360132625,
+        "l2_mean": 0.04205364322084708,
+        "l2_max": 0.07679963434817423
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "heat2d",
+        "method": "pade_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1436.8007559089965,
+        "setup_s": 1.1778166250005597,
+        "total_s": 1685.6793042630015,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "heat2d",
+        "method": "pinn",
+        "iterations": 20000,
+        "train_loop_s": 1754.6603387760042,
+        "setup_s": 0.9435573699956876,
+        "total_s": 1894.9711120529973,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "heat2d",
+        "method": "hc_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1458.2941993669956,
+        "setup_s": 0.8565168200002518,
+        "total_s": 1648.8383771759982,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "poisson2d": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.0014759881644769233,
+        "mse_max": 0.0191032727032807,
+        "l2_mean": 0.017134758493934168,
+        "l2_max": 0.13821458932862588
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 8.421769902839791e-05,
+        "mse_max": 0.0010262868803976998,
+        "l2_mean": 0.005537781806246607,
+        "l2_max": 0.0320357125782727
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.005618299183980253,
+        "mse_max": 0.03333902954957868,
+        "l2_mean": 0.0644542026862049,
+        "l2_max": 0.18258978489931654
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.0014759881644769233,
+        "mse_max": 0.0191032727032807,
+        "l2_mean": 0.017134758493934168,
+        "l2_max": 0.13821458932862588
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 7.230629028729824e-05,
+        "mse_max": 0.0008033868553744859,
+        "l2_mean": 0.00526844221433587,
+        "l2_max": 0.02834407972354167
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.005015164715887966,
+        "mse_max": 0.033771961787789406,
+        "l2_mean": 0.060516017410658623,
+        "l2_max": 0.18377149340360002
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 1.0,
+        "mse_max": 1.0,
+        "l2_mean": 1.0,
+        "l2_max": 1.0
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.012505749043850994,
+        "mse_max": 0.053712948626067424,
+        "l2_mean": 0.10255914714437972,
+        "l2_max": 0.23176054156406226
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "poisson2d",
+        "method": "pade_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1855.7709564720062,
+        "setup_s": 0.8403518399936729,
+        "total_s": 1967.0869782539958,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "poisson2d",
+        "method": "pinn",
+        "iterations": 20000,
+        "train_loop_s": 2257.499969270997,
+        "setup_s": 0.7573092530001304,
+        "total_s": 2331.630012403999,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "poisson2d",
+        "method": "hc_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1841.0953881759997,
+        "setup_s": 0.6231031989955227,
+        "total_s": 1938.7255100809998,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "allencahn2d": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.5534508654158664,
+        "mse_max": 0.658587924800401,
+        "l2_mean": 0.7430907867732353,
+        "l2_max": 0.8115343029104813
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.0056380333746264555,
+        "mse_max": 0.011241904341393702,
+        "l2_mean": 0.07390302907845792,
+        "l2_max": 0.10602784700914049
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.9746798437562071,
+        "mse_max": 0.9857950163677034,
+        "l2_mean": 0.9872351373732452,
+        "l2_max": 0.9928721047384217
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.5534508654145701,
+        "mse_max": 0.6585879248003134,
+        "l2_mean": 0.743090786772285,
+        "l2_max": 0.8115343029104274
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.0043425377242653305,
+        "mse_max": 0.00814818658594885,
+        "l2_mean": 0.06508002963349215,
+        "l2_max": 0.09026730629607184
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.970649802314071,
+        "mse_max": 0.985764642703729,
+        "l2_mean": 0.9851805023201479,
+        "l2_max": 0.9928568087613284
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.3964190267092463,
+        "mse_max": 0.4485748475671302,
+        "l2_mean": 0.6289792662958043,
+        "l2_max": 0.6697573049748171
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.0024843071053402537,
+        "mse_max": 0.005485027520010326,
+        "l2_mean": 0.0487839263511081,
+        "l2_max": 0.07406097163830844
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "allencahn2d",
+        "method": "pade_pinn",
+        "iterations": 50000,
+        "train_loop_s": 5102.759661933,
+        "setup_s": 1.5020227740023984,
+        "total_s": 5649.8923289660015,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "allencahn2d",
+        "method": "pinn",
+        "iterations": 50000,
+        "train_loop_s": 6152.463218709003,
+        "setup_s": 0.8382789570023306,
+        "total_s": 6695.203477640003,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "allencahn2d",
+        "method": "hc_pinn",
+        "iterations": 50000,
+        "train_loop_s": 5108.336474807002,
+        "setup_s": 0.7188661689942819,
+        "total_s": 5649.288464417994,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  },
+  "fokkerplanck2d": {
+    "paper": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.003343012086637601,
+        "mse_max": 0.011996681905895966,
+        "l2_mean": 0.05328506401286473,
+        "l2_max": 0.10952936549572433
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.0008738248889665938,
+        "mse_max": 0.0017624635015794947,
+        "l2_mean": 0.029177186919867315,
+        "l2_max": 0.04198170436725378
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.0009065523214173824,
+        "mse_max": 0.0024289984326514237,
+        "l2_mean": 0.029032315140340204,
+        "l2_max": 0.04928487022049895
+      }
+    },
+    "rerun": {
+      "pade": {
+        "n": 30,
+        "mse_mean": 0.003343012086637601,
+        "mse_max": 0.011996681905895966,
+        "l2_mean": 0.05328506401286473,
+        "l2_max": 0.10952936549572433
+      },
+      "spin": {
+        "n": 30,
+        "mse_mean": 0.0009037866158418151,
+        "mse_max": 0.0023661232085108513,
+        "l2_mean": 0.029595348035320344,
+        "l2_max": 0.048642812506174554
+      },
+      "pinn": {
+        "n": 30,
+        "mse_mean": 0.002200403861690084,
+        "mse_max": 0.007697952073680733,
+        "l2_mean": 0.04372801520602995,
+        "l2_max": 0.08773797395472917
+      },
+      "f0": {
+        "n": 30,
+        "mse_mean": 0.45470856916719254,
+        "mse_max": 0.5590427146906927,
+        "l2_mean": 0.6732763633567335,
+        "l2_max": 0.7476915906245654
+      },
+      "hc_pinn": {
+        "n": 30,
+        "mse_mean": 0.0003041604982963227,
+        "mse_max": 0.000711555247391846,
+        "l2_mean": 0.01723409378795228,
+        "l2_max": 0.026674992922058032
+      }
+    },
+    "timing": {
+      "pade_pinn": {
+        "pde": "fokkerplanck2d",
+        "method": "pade_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1606.8061124359956,
+        "setup_s": 40.023734171001706,
+        "total_s": 5750.670610884001,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "pinn": {
+        "pde": "fokkerplanck2d",
+        "method": "pinn",
+        "iterations": 20000,
+        "train_loop_s": 1810.383463730992,
+        "setup_s": 0.7295601170044392,
+        "total_s": 1829.5566841039981,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "hc_pinn": {
+        "pde": "fokkerplanck2d",
+        "method": "hc_pinn",
+        "iterations": 20000,
+        "train_loop_s": 1319.7293785340007,
+        "setup_s": 0.656623438000679,
+        "total_s": 1372.067852244989,
+        "devices": [
+          "cuda:0"
+        ],
+        "env": {
+          "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+          "OMP_NUM_THREADS": "4",
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      }
+    }
+  }
+}

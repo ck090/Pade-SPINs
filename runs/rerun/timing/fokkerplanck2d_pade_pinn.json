@@ -1,0 +1,17 @@
+{
+  "pde": "fokkerplanck2d",
+  "method": "pade_pinn",
+  "iterations": 20000,
+  "train_loop_s": 1606.8061124359956,
+  "setup_s": 40.023734171001706,
+  "total_s": 5750.670610884001,
+  "devices": [
+    "cuda:0"
+  ],
+  "env": {
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+    "OMP_NUM_THREADS": "4",
+    "CUDA_VISIBLE_DEVICES": "0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "pde": "heat",
+  "method": "hc_pinn",
+  "iterations": 50000,
+  "train_loop_s": 1297.8451431160001,
+  "setup_s": 0.6818269679997684,
+  "total_s": 1324.7936843300004,
+  "devices": [
+    "cuda:0"
+  ],
+  "env": {
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+    "OMP_NUM_THREADS": "4",
+    "CUDA_VISIBLE_DEVICES": "0"
+  }
+}

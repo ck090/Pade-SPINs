@@ -1,0 +1,22 @@
+{
+  "pde": "burgers",
+  "query": {
+    "pde": "burgers",
+    "n_params_timed": 5,
+    "eval_points": 65536,
+    "build_s": 0.6314094289991772,
+    "infer_spin_s": 0.03304745760397054,
+    "infer_pinn_s": 0.025958172796526922,
+    "mol_s": 0.19915602159453555,
+    "mol_rel_mse_vs_exact": null,
+    "hardware": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "processor": "aarch64",
+      "jax": "0.11.0",
+      "devices": [
+        "cuda:0"
+      ],
+      "gpu": "NVIDIA GB10"
+    }
+  }
+}

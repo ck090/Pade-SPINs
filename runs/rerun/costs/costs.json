@@ -1,0 +1,200 @@
+{
+  "heat": {
+    "pde": "heat",
+    "query": {
+      "pde": "heat",
+      "n_params_timed": 5,
+      "eval_points": 65536,
+      "build_s": 0.6465740639978321,
+      "infer_spin_s": 0.029860078595811503,
+      "infer_pinn_s": 0.020092378201661633,
+      "mol_s": 0.08744217079947703,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "fokkerplanck": {
+    "pde": "fokkerplanck",
+    "query": {
+      "pde": "fokkerplanck",
+      "n_params_timed": 5,
+      "eval_points": 65536,
+      "build_s": 32.53254073300923,
+      "infer_spin_s": 0.6573450877971482,
+      "infer_pinn_s": 0.02174571579962503,
+      "mol_s": 0.007432191600673832,
+      "mol_rel_mse_vs_exact": 1.4930275242397387e-07,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "schrodinger": {
+    "pde": "schrodinger",
+    "query": {
+      "pde": "schrodinger",
+      "n_params_timed": 5,
+      "eval_points": 65536,
+      "build_s": 0.5919708680012263,
+      "infer_spin_s": 0.026132547602173872,
+      "infer_pinn_s": 0.013939430599566548,
+      "mol_s": 0.09436229619896039,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "burgers": {
+    "pde": "burgers",
+    "query": {
+      "pde": "burgers",
+      "n_params_timed": 5,
+      "eval_points": 65536,
+      "build_s": 0.6314094289991772,
+      "infer_spin_s": 0.03304745760397054,
+      "infer_pinn_s": 0.025958172796526922,
+      "mol_s": 0.19915602159453555,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "allencahn": {
+    "pde": "allencahn",
+    "query": {
+      "pde": "allencahn",
+      "n_params_timed": 5,
+      "eval_points": 65536,
+      "build_s": 0.6420946180005558,
+      "infer_spin_s": 0.035040386600303466,
+      "infer_pinn_s": 0.021882864602957852,
+      "mol_s": 0.2669305430026725,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "heat2d": {
+    "pde": "heat2d",
+    "query": {
+      "pde": "heat2d",
+      "n_params_timed": 5,
+      "eval_points": 6553600,
+      "build_s": 0.6614314250036841,
+      "infer_spin_s": 2.66679608419945,
+      "infer_pinn_s": 1.8661368776025484,
+      "mol_s": 0.4622910023957957,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "poisson2d": {
+    "pde": "poisson2d",
+    "query": {
+      "pde": "poisson2d",
+      "n_params_timed": 5,
+      "eval_points": 3342336,
+      "build_s": 0.6241770839988021,
+      "infer_spin_s": 1.4588146997994045,
+      "infer_pinn_s": 1.2154980599996634,
+      "mol_s": 0.48735379959398417,
+      "mol_rel_mse_vs_exact": 7.166293189013502e-09,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "allencahn2d": {
+    "pde": "allencahn2d",
+    "query": {
+      "pde": "allencahn2d",
+      "n_params_timed": 5,
+      "eval_points": 3276800,
+      "build_s": 1.194059871006175,
+      "infer_spin_s": 1.6193859474005876,
+      "infer_pinn_s": 1.2220826624019536,
+      "mol_s": 11.688092440197943,
+      "mol_rel_mse_vs_exact": null,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  },
+  "fokkerplanck2d": {
+    "pde": "fokkerplanck2d",
+    "query": {
+      "pde": "fokkerplanck2d",
+      "n_params_timed": 5,
+      "eval_points": 94464,
+      "build_s": 42.32011375798902,
+      "infer_spin_s": 59.928121151801314,
+      "infer_pinn_s": 0.07736586240062024,
+      "mol_s": 0.8120762094011298,
+      "mol_rel_mse_vs_exact": 8.406075757884406e-06,
+      "hardware": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "processor": "aarch64",
+        "jax": "0.11.0",
+        "devices": [
+          "cuda:0"
+        ],
+        "gpu": "NVIDIA GB10"
+      }
+    }
+  }
+}

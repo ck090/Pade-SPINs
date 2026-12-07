@@ -1,0 +1,192 @@
+2026-12-02 22:59:35 start heat/pade_pinn
+2026-12-02 23:21:36 end   heat/pade_pinn  exit=0  used=3G avail=118G
+2026-12-02 23:21:36 start heat/pinn
+2026-12-02 23:48:49 end   heat/pinn  exit=0  used=2G avail=118G
+2026-12-02 23:48:49 start heat/hc_pinn
+2026-12-03 00:10:55 end   heat/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 00:10:55 start fokkerplanck/pade_pinn
+2026-12-03 00:22:53 end   fokkerplanck/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 00:22:53 start fokkerplanck/pinn
+2026-12-03 00:33:29 end   fokkerplanck/pinn  exit=0  used=3G avail=118G
+2026-12-03 00:33:29 start fokkerplanck/hc_pinn
+2026-12-03 00:42:24 end   fokkerplanck/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 00:42:24 start schrodinger/pade_pinn
+2026-12-03 01:38:47 end   schrodinger/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 01:38:47 start schrodinger/pinn
+2026-12-03 02:46:38 end   schrodinger/pinn  exit=0  used=3G avail=118G
+2026-12-03 02:46:38 start schrodinger/hc_pinn
+2026-12-03 03:43:26 end   schrodinger/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 03:43:26 start burgers/pade_pinn
+2026-12-03 04:12:57 end   burgers/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 04:12:57 start burgers/pinn
+2026-12-03 04:51:55 end   burgers/pinn  exit=0  used=2G avail=118G
+2026-12-03 04:51:55 start burgers/hc_pinn
+2026-12-03 05:21:16 end   burgers/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 05:21:16 start allencahn/pade_pinn
+2026-12-03 06:17:02 end   allencahn/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 06:17:02 start allencahn/pinn
+2026-12-03 07:24:31 end   allencahn/pinn  exit=0  used=3G avail=118G
+2026-12-03 07:24:31 start allencahn/hc_pinn
+2026-12-03 08:20:15 end   allencahn/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 08:20:15 start heat2d/pade_pinn
+2026-12-03 08:48:22 end   heat2d/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 08:48:22 start heat2d/pinn
+2026-12-03 09:19:58 end   heat2d/pinn  exit=0  used=3G avail=118G
+2026-12-03 09:19:58 start heat2d/hc_pinn
+2026-12-03 09:47:28 end   heat2d/hc_pinn  exit=0  used=2G avail=118G
+2026-12-03 09:47:28 start poisson2d/pade_pinn
+2026-12-03 10:20:16 end   poisson2d/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 10:20:16 start poisson2d/pinn
+2026-12-03 10:59:08 end   poisson2d/pinn  exit=0  used=3G avail=118G
+2026-12-03 10:59:08 start poisson2d/hc_pinn
+2026-12-03 11:31:28 end   poisson2d/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 11:31:28 start allencahn2d/pade_pinn
+2026-12-03 13:05:39 end   allencahn2d/pade_pinn  exit=0  used=2G avail=118G
+2026-12-03 13:05:39 start allencahn2d/pinn
+2026-12-03 14:57:15 end   allencahn2d/pinn  exit=0  used=3G avail=118G
+2026-12-03 14:57:15 start allencahn2d/hc_pinn
+2026-12-03 16:31:25 end   allencahn2d/hc_pinn  exit=0  used=3G avail=118G
+2026-12-03 16:31:25 start fokkerplanck2d/pade_pinn
+2026-12-03 18:07:18 end   fokkerplanck2d/pade_pinn  exit=0  used=3G avail=118G
+2026-12-03 18:07:18 start fokkerplanck2d/pinn
+2026-12-03 18:37:48 end   fokkerplanck2d/pinn  exit=0  used=3G avail=118G
+2026-12-03 18:37:48 start fokkerplanck2d/hc_pinn
+2026-12-03 19:00:41 end   fokkerplanck2d/hc_pinn  exit=0  used=3G avail=118G
+
+=== heat
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  2.420e-04  2.472e-03  7.369e-03  4.972e-02
+  paper:spin      30  1.271e-05  9.413e-05  2.261e-03  9.702e-03
+  paper:pinn      30  2.170e-03  2.485e-03  4.646e-02  4.985e-02
+  rerun:pade      30  2.420e-04  2.472e-03  7.369e-03  4.972e-02
+  rerun:spin      30  6.797e-06  5.010e-05  1.836e-03  7.078e-03
+  rerun:pinn      30  9.645e-04  1.562e-03  3.083e-02  3.953e-02
+  rerun:f0        30  3.594e+00  1.055e+01  1.735e+00  3.248e+00
+  rerun:hc_pinn   30  1.192e-01  4.336e-01  3.018e-01  6.585e-01
+  time pade_pinn  train loop    21.5 min   total    22.0 min
+  time pinn       train loop    26.9 min   total    27.2 min
+  time hc_pinn    train loop    21.6 min   total    22.1 min
+
+=== fokkerplanck
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      40  3.297e-04  6.365e-04  1.772e-02  2.523e-02
+  paper:spin      40  1.081e-06  2.800e-06  1.015e-03  1.673e-03
+  paper:pinn      40  4.306e-05  4.916e-05  6.561e-03  7.011e-03
+  rerun:pade      30  3.291e-04  6.089e-04  1.774e-02  2.468e-02
+  rerun:spin      30  1.404e-05  4.072e-05  3.563e-03  6.381e-03
+  rerun:pinn      30  4.477e-06  1.893e-05  1.976e-03  4.350e-03
+  rerun:f0        30  2.080e-01  2.278e-01  4.559e-01  4.773e-01
+  rerun:hc_pinn   30  3.954e-05  6.923e-05  6.231e-03  8.320e-03
+  time pade_pinn  train loop    10.6 min   total    11.9 min
+  time pinn       train loop    10.4 min   total    10.6 min
+  time hc_pinn    train loop     8.5 min   total     8.9 min
+
+=== schrodinger
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  2.399e-02  5.717e-02  1.410e-01  2.391e-01
+  paper:spin      30  1.001e-02  1.484e-02  9.923e-02  1.218e-01
+  paper:pinn      30  1.944e-02  3.514e-02  1.364e-01  1.875e-01
+  rerun:pade      30  2.399e-02  5.717e-02  1.410e-01  2.391e-01
+  rerun:spin      30  7.669e-03  1.324e-02  8.643e-02  1.151e-01
+  rerun:pinn      30  3.070e-02  5.252e-02  1.712e-01  2.292e-01
+  rerun:f0        30  2.405e-02  5.717e-02  1.415e-01  2.391e-01
+  rerun:hc_pinn   30  5.984e-03  1.116e-02  7.447e-02  1.056e-01
+  time pade_pinn  train loop    56.0 min   total    56.4 min
+  time pinn       train loop    67.5 min   total    67.8 min
+  time hc_pinn    train loop    56.3 min   total    56.8 min
+
+=== burgers
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  4.982e-01  7.009e-01  7.006e-01  8.372e-01
+  paper:spin      30  3.605e-02  1.185e-01  1.618e-01  3.443e-01
+  paper:pinn      30  7.729e-02  2.209e-01  2.389e-01  4.700e-01
+  rerun:pade      30  5.726e-01  7.118e-01  7.523e-01  8.437e-01
+  rerun:spin      30  6.244e-02  1.275e-01  2.273e-01  3.571e-01
+  rerun:pinn      30  7.218e-02  1.454e-01  2.377e-01  3.813e-01
+  rerun:f0        30  8.059e-01  8.829e-01  8.976e-01  9.396e-01
+  rerun:hc_pinn   30  1.969e-02  4.211e-02  1.297e-01  2.052e-01
+  time pade_pinn  train loop    29.0 min   total    29.5 min
+  time pinn       train loop    38.6 min   total    38.9 min
+  time hc_pinn    train loop    28.8 min   total    29.3 min
+
+=== allencahn
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  2.239e-01  4.047e-01  4.675e-01  6.361e-01
+  paper:spin      30  1.469e-04  2.188e-04  1.204e-02  1.479e-02
+  paper:pinn      30  9.480e-01  9.588e-01  9.736e-01  9.792e-01
+  rerun:pade      30  2.239e-01  4.047e-01  4.675e-01  6.361e-01
+  rerun:spin      30  5.107e-04  7.201e-04  2.255e-02  2.683e-02
+  rerun:pinn      30  9.480e-01  9.588e-01  9.736e-01  9.792e-01
+  rerun:f0        30  7.764e-02  1.215e-01  2.720e-01  3.485e-01
+  rerun:hc_pinn   30  1.030e-04  1.507e-04  1.003e-02  1.227e-02
+  time pade_pinn  train loop    55.3 min   total    55.8 min
+  time pinn       train loop    67.0 min   total    67.5 min
+  time hc_pinn    train loop    55.1 min   total    55.7 min
+
+=== heat2d
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  9.048e-05  7.740e-04  8.472e-03  2.782e-02
+  paper:spin      30  5.101e-05  7.874e-05  7.134e-03  8.874e-03
+  paper:pinn      30  3.304e-04  7.024e-04  1.796e-02  2.650e-02
+  rerun:pade      30  9.047e-05  7.746e-04  8.471e-03  2.783e-02
+  rerun:spin      30  5.097e-05  7.715e-05  7.132e-03  8.784e-03
+  rerun:pinn      30  2.082e-04  4.135e-04  1.416e-02  2.034e-02
+  rerun:f0        30  1.081e+00  4.595e+00  8.732e-01  2.144e+00
+  rerun:hc_pinn   30  2.009e-03  5.898e-03  4.205e-02  7.680e-02
+  time pade_pinn  train loop    23.9 min   total    28.1 min
+  time pinn       train loop    29.2 min   total    31.6 min
+  time hc_pinn    train loop    24.3 min   total    27.5 min
+
+=== poisson2d
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  1.476e-03  1.910e-02  1.713e-02  1.382e-01
+  paper:spin      30  8.422e-05  1.026e-03  5.538e-03  3.204e-02
+  paper:pinn      30  5.618e-03  3.334e-02  6.445e-02  1.826e-01
+  rerun:pade      30  1.476e-03  1.910e-02  1.713e-02  1.382e-01
+  rerun:spin      30  7.231e-05  8.034e-04  5.268e-03  2.834e-02
+  rerun:pinn      30  5.015e-03  3.377e-02  6.052e-02  1.838e-01
+  rerun:f0        30  1.000e+00  1.000e+00  1.000e+00  1.000e+00
+  rerun:hc_pinn   30  1.251e-02  5.371e-02  1.026e-01  2.318e-01
+  time pade_pinn  train loop    30.9 min   total    32.8 min
+  time pinn       train loop    37.6 min   total    38.9 min
+  time hc_pinn    train loop    30.7 min   total    32.3 min
+
+=== allencahn2d
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  5.535e-01  6.586e-01  7.431e-01  8.115e-01
+  paper:spin      30  5.638e-03  1.124e-02  7.390e-02  1.060e-01
+  paper:pinn      30  9.747e-01  9.858e-01  9.872e-01  9.929e-01
+  rerun:pade      30  5.535e-01  6.586e-01  7.431e-01  8.115e-01
+  rerun:spin      30  4.343e-03  8.148e-03  6.508e-02  9.027e-02
+  rerun:pinn      30  9.706e-01  9.858e-01  9.852e-01  9.929e-01
+  rerun:f0        30  3.964e-01  4.486e-01  6.290e-01  6.698e-01
+  rerun:hc_pinn   30  2.484e-03  5.485e-03  4.878e-02  7.406e-02
+  time pade_pinn  train loop    85.0 min   total    94.2 min
+  time pinn       train loop   102.5 min   total   111.6 min
+  time hc_pinn    train loop    85.1 min   total    94.2 min
+
+=== fokkerplanck2d
+                   n   MSE mean    MSE max    L2 mean     L2 max
+  paper:pade      30  3.343e-03  1.200e-02  5.329e-02  1.095e-01
+  paper:spin      30  8.738e-04  1.762e-03  2.918e-02  4.198e-02
+  paper:pinn      30  9.066e-04  2.429e-03  2.903e-02  4.928e-02
+  rerun:pade      30  3.343e-03  1.200e-02  5.329e-02  1.095e-01
+  rerun:spin      30  9.038e-04  2.366e-03  2.960e-02  4.864e-02
+  rerun:pinn      30  2.200e-03  7.698e-03  4.373e-02  8.774e-02
+  rerun:f0        30  4.547e-01  5.590e-01  6.733e-01  7.477e-01
+  rerun:hc_pinn   30  3.042e-04  7.116e-04  1.723e-02  2.667e-02
+  time pade_pinn  train loop    26.8 min   total    95.8 min
+  time pinn       train loop    30.2 min   total    30.5 min
+  time hc_pinn    train loop    22.0 min   total    22.9 min
+
+% LaTeX rows (re-run): PDE & Pade mean & max & Pade-SPIN mean & max & HC-PINN mean & max & PINN mean & max  [rel. MSE]
+heat & 2.420e-04 & 2.472e-03 & 6.797e-06 & 5.010e-05 & 1.192e-01 & 4.336e-01 & 9.645e-04 & 1.562e-03 \\
+fokkerplanck & 3.291e-04 & 6.089e-04 & 1.404e-05 & 4.072e-05 & 3.954e-05 & 6.923e-05 & 4.477e-06 & 1.893e-05 \\
+schrodinger & 2.399e-02 & 5.717e-02 & 7.669e-03 & 1.324e-02 & 5.984e-03 & 1.116e-02 & 3.070e-02 & 5.252e-02 \\
+burgers & 5.726e-01 & 7.118e-01 & 6.244e-02 & 1.275e-01 & 1.969e-02 & 4.211e-02 & 7.218e-02 & 1.454e-01 \\
+allencahn & 2.239e-01 & 4.047e-01 & 5.107e-04 & 7.201e-04 & 1.030e-04 & 1.507e-04 & 9.480e-01 & 9.588e-01 \\
+heat2d & 9.047e-05 & 7.746e-04 & 5.097e-05 & 7.715e-05 & 2.009e-03 & 5.898e-03 & 2.082e-04 & 4.135e-04 \\
+poisson2d & 1.476e-03 & 1.910e-02 & 7.231e-05 & 8.034e-04 & 1.251e-02 & 5.371e-02 & 5.015e-03 & 3.377e-02 \\
+allencahn2d & 5.535e-01 & 6.586e-01 & 4.343e-03 & 8.148e-03 & 2.484e-03 & 5.485e-03 & 9.706e-01 & 9.858e-01 \\
+fokkerplanck2d & 3.343e-03 & 1.200e-02 & 9.038e-04 & 2.366e-03 & 3.042e-04 & 7.116e-04 & 2.200e-03 & 7.698e-03 \\
+ALL_DONE

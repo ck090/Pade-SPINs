@@ -1,0 +1,22 @@
+{
+  "pde": "fokkerplanck",
+  "query": {
+    "pde": "fokkerplanck",
+    "n_params_timed": 5,
+    "eval_points": 65536,
+    "build_s": 32.53254073300923,
+    "infer_spin_s": 0.6573450877971482,
+    "infer_pinn_s": 0.02174571579962503,
+    "mol_s": 0.007432191600673832,
+    "mol_rel_mse_vs_exact": 1.4930275242397387e-07,
+    "hardware": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "processor": "aarch64",
+      "jax": "0.11.0",
+      "devices": [
+        "cuda:0"
+      ],
+      "gpu": "NVIDIA GB10"
+    }
+  }
+}

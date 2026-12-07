@@ -1,0 +1,22 @@
+{
+  "pde": "heat",
+  "query": {
+    "pde": "heat",
+    "n_params_timed": 5,
+    "eval_points": 65536,
+    "build_s": 0.6465740639978321,
+    "infer_spin_s": 0.029860078595811503,
+    "infer_pinn_s": 0.020092378201661633,
+    "mol_s": 0.08744217079947703,
+    "mol_rel_mse_vs_exact": null,
+    "hardware": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "processor": "aarch64",
+      "jax": "0.11.0",
+      "devices": [
+        "cuda:0"
+      ],
+      "gpu": "NVIDIA GB10"
+    }
+  }
+}

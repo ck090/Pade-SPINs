@@ -1,0 +1,17 @@
+{
+  "pde": "allencahn2d",
+  "method": "pinn",
+  "iterations": 50000,
+  "train_loop_s": 6152.463218709003,
+  "setup_s": 0.8382789570023306,
+  "total_s": 6695.203477640003,
+  "devices": [
+    "cuda:0"
+  ],
+  "env": {
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.35",
+    "OMP_NUM_THREADS": "4",
+    "CUDA_VISIBLE_DEVICES": "0"
+  }
+}

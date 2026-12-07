@@ -1,0 +1,22 @@
+{
+  "pde": "heat2d",
+  "query": {
+    "pde": "heat2d",
+    "n_params_timed": 5,
+    "eval_points": 6553600,
+    "build_s": 0.6614314250036841,
+    "infer_spin_s": 2.66679608419945,
+    "infer_pinn_s": 1.8661368776025484,
+    "mol_s": 0.4622910023957957,
+    "mol_rel_mse_vs_exact": null,
+    "hardware": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "processor": "aarch64",
+      "jax": "0.11.0",
+      "devices": [
+        "cuda:0"
+      ],
+      "gpu": "NVIDIA GB10"
+    }
+  }
+}

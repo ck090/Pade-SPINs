@@ -7,3 +7,5 @@ attic/*
 paper/figures/cache/
 paper/figures/output/
 */.pkl/*
+models/burgers_optb/*
+models/fokkerplanck_pade66/*
